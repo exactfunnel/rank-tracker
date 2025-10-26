@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rank Tracker - SEO Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Rank Tracker Dashboard</h1>
+            <p class="subtitle">Monitor your SEO rankings powered by DataForSEO</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('overview')">📊 Overview</button>
+            <button class="nav-btn" onclick="showSection('domains')">🌐 Domains</button>
+            <button class="nav-btn" onclick="showSection('keywords')">🔑 Keywords</button>
+            <button class="nav-btn" onclick="showSection('rankings')">📈 Rankings</button>
+        </nav>
+
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🌐</div>
+                    <div class="stat-value" id="total-domains">0</div>
+                    <div class="stat-label">Total Domains</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔑</div>
+                    <div class="stat-value" id="total-keywords">0</div>
+                    <div class="stat-label">Total Keywords</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="ranked-keywords">0</div>
+                    <div class="stat-label">Ranked Keywords</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="total-etv">$0</div>
+                    <div class="stat-label">Total ETV</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>Position Distribution</h3>
+                    <canvas id="positionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Visibility Trend</h3>
+                    <canvas id="visibilityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Domains Section -->
+        <section id="domains" class="content-section">
+            <div class="section-header">
+                <h2>🌐 Manage Domains</h2>
+                <button class="btn-primary" onclick="showAddDomainModal()">+ Add Domain</button>
+            </div>
+
+            <div id="domains-list" class="list-container">
+                <p class="loading">Loading domains...</p>
+            </div>
+        </section>
+
+        <!-- Keywords Section -->
+        <section id="keywords" class="content-section">
+            <div class="section-header">
+                <h2>🔑 Manage Keywords</h2>
+                <button class="btn-primary" onclick="showAddKeywordModal()">+ Add Keywords</button>
+            </div>
+
+            <div class="filter-bar">
+                <select id="domain-filter" onchange="filterKeywords()">
+                    <option value="">All Domains</option>
+                </select>
+            </div>
+
+            <div id="keywords-list" class="list-container">
+                <p class="loading">Loading keywords...</p>
+            </div>
+        </section>
+
+        <!-- Rankings Section -->
+        <section id="rankings" class="content-section">
+            <div class="section-header">
+                <h2>📈 Current Rankings</h2>
+                <button class="btn-primary" onclick="fetchLiveRankings()">🔄 Fetch Live Data</button>
+            </div>
+
+            <div class="filter-bar">
+                <select id="rankings-domain-filter" onchange="filterRankings()">
+                    <option value="">Select Domain</option>
+                </select>
+            </div>
+
+            <div id="rankings-list" class="list-container">
+                <p class="info">Select a domain to view rankings</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Domain Modal -->
+    <div id="addDomainModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addDomainModal')">&times;</span>
+            <h2>Add New Domain</h2>
+            <form id="addDomainForm">
+                <div class="form-group">
+                    <label>Domain Name:</label>
+                    <input type="text" id="domain-name" placeholder="example.com" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Domain</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Keywords Modal -->
+    <div id="addKeywordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addKeywordModal')">&times;</span>
+            <h2>Add Keywords</h2>
+            <form id="addKeywordForm">
+                <div class="form-group">
+                    <label>Select Domain:</label>
+                    <select id="keyword-domain" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Keywords (one per line):</label>
+                    <textarea id="keywords-input" rows="6" placeholder="seo tools&#10;rank tracker&#10;keyword research" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Language:</label>
+                    <select id="language-code">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location:</label>
+                    <select id="location-code">
+                        <option value="2840">United States</option>
+                        <option value="2826">United Kingdom</option>
+                        <option value="2124">Canada</option>
+                        <option value="2036">Australia</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Add Keywords</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
